@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>حدث كونغ — سانهوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="game"></canvas>
+
+  <!-- تحذير اقتراب كونغ -->
+  <div id="kongWarn">🦍 كونغ قريب منك — ابتعد عن نطاق الدهس!</div>
+
+  <!-- شريط الحالة -->
+  <div id="hud">
+    <div class="panel" id="hpWrap">
+      <div class="label">الصحة</div>
+      <div id="hpBar"><div id="hpFill"></div></div>
+    </div>
+    <div class="panel" id="scoreWrap">
+      <div class="label">النقاط</div>
+      <div id="score">0</div>
+    </div>
+  </div>
+
+  <!-- مؤشر تعزيز البلورة -->
+  <div id="boost">⚡</div>
+
+  <!-- الإشعارات -->
+  <div id="notice"></div>
+
+  <!-- عصا التحكم -->
+  <div id="joystick"><div id="stick"></div></div>
+
+  <!-- أزرار -->
+  <div id="actions">
+    <button class="actBtn" id="btnJump">قفز</button>
+    <button class="actBtn" id="btnAttack">هجوم</button>
+  </div>
+
+  <!-- شاشة البداية -->
+  <div class="screen show" id="intro">
+    <div class="card">
+      <h1>🦍 حدث كونغ — سانهوك</h1>
+      <p>
+        كونغ العملاق يجتاح الجزيرة ويدمّر معسكرات أبيكس واحداً تلو الآخر.
+        اجمع بلورات الطاقة الزرقاء ⚡ لتضاعف سرعتك وقفزك،
+        ودمّر وحوش الميكا 🤖 عند المعسكرات المدمرة لتحصل على الغنائم —
+        لكن احذر نطاق الدهس الأحمر تحت قدمَي كونغ!
+      </p>
+      <p style="font-size:13px; opacity:0.7">
+        💻 كمبيوتر: WASD للحركة، سحب الماوس للكاميرا، مسافة للقفز، F للهجوم<br>
+        📱 جوال: يسار الشاشة للحركة، يمينها للكاميرا، والأزرار للقفز والهجوم
+      </p>
+      <button id="btnStart">ابدأ اللعب</button>
+    </div>
+  </div>
+
+  <!-- شاشة النهاية -->
+  <div class="screen" id="gameOver">
+    <div class="card">
+      <h1>💀 انتهت اللعبة</h1>
+      <p>نقاطك النهائية: <span id="finalScore">0</span></p>
+      <button id="btnRestart">إعادة المحاولة</button>
+    </div>
+  </div>
+
+  <!-- Babylon.js -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+  <!-- ملفات اللعبة (الترتيب مهم) -->
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/kong.js"></script>
+  <script src="js/monsters.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
